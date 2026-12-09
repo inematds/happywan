@@ -1,0 +1,88 @@
+{
+  "title": "The Best AI for Video - HappyWan",
+  "eyebrow": "HAPPYWAN · INEMA KIT",
+  "deck": "HappyWan is Alibaba’s video generator and editor. You can direct up to 45 seconds in a single generation and compare the results before paying for a longer scene.",
+  "scope": "It ranked first on Higgsfield’s own leaderboard and second overall on Renoise, where it took the top spot when given a reference video.",
+  "cta": "Calculate the cost per scene",
+  "read": "Read the research and sources",
+  "demo": "View the examples",
+  "about": "What it is",
+  "summary": "A free kit for trying HappyWan, Alibaba’s video generator and editor. Watch published comparison clips with their prompts and learn how to review the AI’s output. Use the calculator to find out how much you spend per usable scene.",
+  "bench": "Where it stands out",
+  "bench_note": "Results by input type in the Renoise Arena on December 5, 2026. Each percentage is the share of pairwise comparisons in which voters preferred HappyWan. The overall ranking in the other arena is based on different votes and prompts.",
+  "bars": [
+    [
+      "Video input",
+      "75.6%",
+      "75.6"
+    ],
+    [
+      "Starting image",
+      "62.3%",
+      "62.3"
+    ],
+    [
+      "Text only",
+      "46.3%",
+      "46.3"
+    ]
+  ],
+  "source": "Benchmark source",
+  "price": "What a trial costs",
+  "price2": "In the AI/ML API test with 10-second clips at 720p, the first attempt cost US$1.00 with HappyWan, US$1.57 with Kling 4.0, and US$2.09 with Seedance 2.5. When editing an input video, you may be charged for both the input and output durations.",
+  "price3": "If you make three US$1.00 attempts and approve one scene, the cost per usable scene is US$3.00. The calculator shows the difference.",
+  "cost_source": "See the test and its settings",
+  "demos_title": "Watch the clips and compare the results",
+  "demos": [
+    [
+      "Product swap",
+      "See how the perfume bottle is replaced with a glass. Pause when the cap moves."
+    ],
+    [
+      "Rain and an asteroid impact",
+      "Watch the first outputs from three models. Check the order of events and whether the setting is still recognizable when the camera returns."
+    ],
+    [
+      "Dialogue and an ad",
+      "Listen for the changes in voice and check what each take preserves from the references."
+    ],
+    [
+      "Frames, editing, and extension",
+      "Watch one video per mode and choose the one that fits your scene."
+    ]
+  ],
+  "watch": "Watch at the source",
+  "start": "Run your first test",
+  "prompt": "Create a six-second landscape test clip. Show a blue cup on a black countertop. A single drop creates one ripple. Keep the camera still. Sync the sound of the drop with the moment of impact. No music, text, or branding.",
+  "copy": "Copy prompt",
+  "copied": "Prompt copied.",
+  "manual_copy": "Select the text to copy it.",
+  "steps": [
+    [
+      "Choose what to test",
+      "Decide what must come out right, whether it’s the shape of the object, the action, or the voice."
+    ],
+    [
+      "Run a short test",
+      "Check the six-second scene before making it longer."
+    ],
+    [
+      "Compare using the same prompt",
+      "Repeat the test with the competing model using the same duration, resolution, and audio settings."
+    ],
+    [
+      "Count the approved scenes",
+      "Record how many outputs made it into the edit and how much you spent in total."
+    ]
+  ],
+  "playbook": "Playbook",
+  "prompts": "The six prompts",
+  "theme": "Toggle theme",
+  "art": "Cinema camera facing a moving strip of film",
+  "banner_top": "THE BEST AI FOR VIDEO",
+  "banner_sub": "UP TO 45 S IN A SINGLE GENERATION",
+  "grade_art": "Chart showing the steps of the test",
+  "sample_note": "The prompt called for three shots: dinosaurs at the lagoon, an asteroid impact, and the same lagoon afterward. Compare the cuts at 3 and 6 s and watch for the tree when the camera returns.",
+  "sample_links": "Outputs from all three models, with the full prompt",
+  "free_note": "Open the examples and the calculator in your browser. Using the generator is optional and takes place on the provider you choose."
+}

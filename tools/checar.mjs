@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { calculate } from "../kit/precos.mjs";
+const base = {provider:"alibaba-standard",resolution:720,output:10,input:0,attempts:3,approved:1};
+assert.deepEqual(calculate(base), {single:1,total:3,perApproved:3,unit:"USD"});
+assert.equal(calculate({...base,resolution:1080,input:10}).single,4);
+assert.equal(calculate({...base,output:45}).single,4.5);
+assert.equal(calculate({...base,approved:0}).perApproved,null);
+assert.equal(calculate({...base,provider:"higgs",output:10}).single,35);
+assert.throws(()=>calculate({...base,provider:"higgs",input:10}),/sem vídeo/);
+assert.throws(()=>calculate({...base,provider:"alibaba-prime",resolution:480}),/sem tarifa/);
+assert.throws(()=>calculate({...base,approved:4}),/aprovações/);
+console.log("8 cenários conferidos");

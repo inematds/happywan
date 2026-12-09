@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de custo por cena · HappyWan</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0c10;--ink:#f7f6fa;--mut:#c5c1ce;--card:#171722;--acc:#facc15;--line:#424154}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.08rem/1.58 system-ui,sans-serif}main{width:min(900px,92vw);margin:auto;padding:35px 0 80px}nav{display:flex;gap:1rem}a{color:#7dd3fc;text-underline-offset:4px}
+h1{font-size:clamp(2.1rem,7vw,4.5rem);letter-spacing:-.06em;line-height:1;max-width:12ch;margin:36px 0 16px}p{color:var(--mut)}form{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:30px 0}label{display:flex;flex-direction:column;gap:4px}label:first-child{grid-column:1/-1}input,select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:7px;padding:.55em}button{border:0;border-radius:8px;background:var(--acc);color:#1a1604;font:750 1rem system-ui;padding:.9em;grid-column:1/-1;cursor:pointer}dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}dl div{padding:16px;background:var(--card);border-radius:8px}dd{font-size:1.5rem;font-weight:800;margin:.4em 0 0}#estado{color:#ffaaaa}small{color:var(--mut)}@media(max-width:550px){dl{grid-template-columns:1fr}dd{margin:0}}
+</style>
+<script type="module" src="ui.mjs"></script>
+</head>
+<body><main>
+<nav><a href="../guia/">Guia</a><a href="https://inema.club">INEMA.CLUB</a></nav>
+<h1>Quanto custa uma cena aprovada?</h1>
+<p>Some a duração cobrada pela plataforma e informe quantas tentativas deram certo. Confira os valores de lista consultados em 9 de dezembro de 2026.</p>
+<form id="custo">
+<label>Provedor e modelo<select name="provider"></select></label>
+<label>Resolução<select name="resolution"></select></label>
+<label>Saída por tentativa (s)<input name="output" type="number" min="2" max="45" step=".01" value="10" required></label>
+<label>Entrada de vídeo total (s)<input name="input" type="number" min="0" max="45" step=".01" value="0" required></label>
+<label>Tentativas<input name="attempts" type="number" min="1" max="200" step="1" value="3" required></label>
+<label>Cenas aprovadas<input name="approved" type="number" min="0" max="200" step="1" value="1" required></label>
+<button>Calcular</button>
+</form>
+<p id="estado" role="status"></p>
+<dl aria-live="polite"><div><dt>Uma tentativa</dt><dd id="single">—</dd></div><div><dt>Gasto total</dt><dd id="total">—</dd></div><div><dt>Por cena aprovada</dt><dd id="perApproved">—</dd></div></dl>
+<small>Estimativa para uma configuração uniforme por tentativa. A simulação não aplica descontos, impostos ou conversão entre créditos e dólares. <a href="https://github.com/inematds/happywan/blob/main/PESQUISA.md">Fontes e premissas</a></small>
+</main></body></html>
