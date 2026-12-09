@@ -41,6 +41,7 @@ Valores de lista ou ensaio datados. Créditos pertencem à plataforma. Impostos,
 | fal, Standard | Página de geração lista US$ 0,05 / 0,10 / 0,20 por segundo, por resolução. Edição soma saída, vídeo de origem e vídeos de referência. Oferta inaugural anunciada de 50% em endpoints elegíveis até 14/12 às 00:00 UTC. A comparação usa lista, sem desconto. |
 | Higgsfield, Standard | 1,75 / 3,5 / 6,75 créditos por segundo em 480p / 720p / 1080p, base 16:9 com áudio e sem referências. 10 s em 720p = 35 créditos. 45 s em 1080p = 303,75 créditos. |
 | Higgsfield, Prime | 10 s em 720p = 47,5 créditos pela taxa publicada de 4,75 por segundo. Em opções diferentes confirme no botão de geração. |
+| Renoise, lista própria em 1080p | HappyWan 50 créditos/s de saída, Seedance 2.5 72 e MAGI-2 11. O vídeo de entrada de HappyWan é tarifado à parte nessa plataforma. |
 | AI/ML API, teste de 10 s em 720p | US$ 1,00 HappyWan, US$ 1,57 Kling 4.0, US$ 2,09 Seedance 2.5. A diferença vale para aquela plataforma, aqueles prompts e aquela data. |
 | Wan 3.0 via AI/ML API | Em um pedido curto de relógio e fogos, a 720p, Wan 3.0 saiu por US$ 0,21 e HappyWan por US$ 0,30 para 3 s. O áudio estava ativado só no Wan 3.0. |
 | Veo 3.1 via Runway Dev, com áudio | Lista US$ 0,15/s no Fast e US$ 0,40/s no padrão. 8 s custam US$ 1,20 e US$ 3,20. Comparação de tarifas entre plataformas, não de equivalência de resolução, amplitude de modos ou limite de duração. |
@@ -53,6 +54,9 @@ Fontes: [lista Standard da Alibaba](https://www.alibabacloud.com/help/en/model-s
 2. **Chuva e impacto de asteroide.** O AI/ML API publica as primeiras saídas com os mesmos pedidos. Na chuva, olhe a ordem das ações. Nos três planos do impacto, procure os cortes perto de 3 e 6 s e veja se a lagoa e a árvore continuam reconhecíveis. O HappyWan cortou por volta de 3,04 e 6,08 s segundo o ensaio. As amostras de comparação estão mudas. [Saídas lado a lado](https://aimlapi.com/blog/happy-wan-vs-seedance-2-5-vs-kling-4-0)
 3. **Produto, diálogo, anúncio e vários planos.** O Higgsfield publica exemplos acompanhados dos prompts. No diálogo, escute troca de vozes, sincronia e música não pedida. [Exemplos guiados](https://higgsfield.ai/blog/happy-wan-prompt-guide)
 4. **Geração, edição e extensão.** A página do produto reúne uma demonstração para cada modo. Os exemplos da vitrine ajudam a conhecer o mecanismo, mas não informam taxa média de aprovação. [Demonstrações oficiais](https://higgsfield.ai/happy-wan)
+
+5. **Sete tomadas numa geração de 45 s.** A demonstração do Higgsfield usa Prime em 1080p, com quatro referências e custo publicado de 416,25 créditos. A referência prende figurino, mochila, objeto e cenário. Confira se o cenário e o objeto continuam os mesmos na troca de tomadas. [Exemplo de 45 s e prompt na fonte](https://higgsfield.ai/blog/happy-wan-prompt-guide#multi-shot-scene-and-references-mode)
+6. **Outra amostra de 45 s e latência observada.** A varg publica uma cena contínua e informa uma medição de 119 s no Prime e 390 s no Standard para uma saída de 10 s a 720p, com espera incluída. É uma observação do lançamento, com fila e plataforma específicas. A interface descrita pela varg não expunha todos os modos da Alibaba. [Casos e medições da varg](https://varg.ai/how-to/skills/happy-wan)
 
 ## Quando escolher qual
 
