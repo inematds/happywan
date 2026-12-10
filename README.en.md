@@ -1,12 +1,23 @@
-# The Best AI for Video - HappyWan
+# HappyWan — AI video on a budget
 
-[![The Best AI for Video - HappyWan](guia/assets/banner-en.jpg)](https://inematds.github.io/happywan/guia/en/)
+[![HappyWan — AI video on a budget](guia/assets/banner-en.jpg)](https://inematds.github.io/happywan/guia/en/)
 
-**[Português](README.md) · [English](README.en.md) · [Español](README.es.md)**
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## What it is
 
-A free kit for trying HappyWan, Alibaba’s video generator and editor. Watch published comparison clips with their prompts and learn how to review the AI’s output. Use the calculator to find out how much you spend per usable scene.
+**You want to make AI video without paying for attempts that end up in the trash.** This free kit brings four things:
+
+- **the clips**: published HappyWan videos with their prompts, and what to look for in each one;
+- **six ready-made prompts**: object, product, background swap, continuation and dialogue, each with what to check before approving;
+- **the calculator**: how much each attempt costs, and the scene you actually keep;
+- **the review sheet**: a spreadsheet to record scores, cost and what was approved.
+
+The kit does not generate video and needs no key. Generation happens on the site you choose, with that site's credits. HappyWan is Alibaba's video generator and editor (fourth generation of the Wan family): it makes 2 to 45 seconds in one generation, with sound.
+
+## 📖 User guide
+
+Full guide (landing + step by step): **https://inematds.github.io/happywan/guia/en/**
 
 - [Guide](https://inematds.github.io/happywan/guia/en/) and [calculator in Portuguese](https://inematds.github.io/happywan/kit/)
 - [Research with sources and pricing](PESQUISA.md)
@@ -19,7 +30,7 @@ A free kit for trying HappyWan, Alibaba’s video generator and editor. Watch pu
 3. Estimate the cost of the first round, including video references when the provider charges for them.
 4. Compare the first outputs under the same conditions and calculate the cost per usable scene.
 
-## Local setup
+## Technical setup
 
 ```sh
 git clone https://github.com/inematds/happywan.git

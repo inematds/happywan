@@ -1,12 +1,23 @@
-# A Melhor IA de Vídeo - HappyWan
+# HappyWan — vídeo com IA gastando pouco
 
-[![A Melhor IA de Vídeo - HappyWan](guia/assets/banner.jpg)](https://inematds.github.io/happywan/guia/)
+[![HappyWan — vídeo com IA gastando pouco](guia/assets/banner.jpg)](https://inematds.github.io/happywan/guia/)
 
-**[Português](README.md) · [English](README.en.md) · [Español](README.es.md)**
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## O que é
 
-Kit gratuito para experimentar o HappyWan, gerador e editor de vídeo da Alibaba. Veja clipes de comparação publicados com seus prompts e aprenda a revisar o que a IA entrega. Use a calculadora de tentativas para saber quanto custa a cena que você consegue aproveitar.
+**Você quer fazer vídeo com IA sem pagar por tentativas que vão para o lixo.** Este kit gratuito traz quatro coisas:
+
+- **os clipes**: vídeos do HappyWan publicados com o pedido, e o que olhar em cada um;
+- **seis pedidos prontos**: objeto, produto, troca de fundo, continuação e diálogo, cada um com o que conferir para aprovar;
+- **a calculadora**: quanto custa cada tentativa e a cena que você aproveita;
+- **a ficha de avaliação**: uma planilha para anotar notas, custo e o que foi aprovado.
+
+O kit não gera vídeo nem pede chave. A geração acontece no site que você escolher, com os créditos de lá. O HappyWan é o gerador e editor de vídeo da Alibaba (quarta geração da família Wan): faz de 2 a 45 segundos numa geração, com som.
+
+## 📖 Guia de uso
+
+Guia completo (landing + passo a passo): **https://inematds.github.io/happywan/guia/**
 
 - [Guia](https://inematds.github.io/happywan/guia/) e [calculadora](https://inematds.github.io/happywan/kit/)
 - [Pesquisa com fontes e preços](PESQUISA.md)

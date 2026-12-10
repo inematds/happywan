@@ -1,12 +1,23 @@
-# La mejor IA de video - HappyWan
+# HappyWan — video con IA gastando poco
 
-[![La mejor IA de video - HappyWan](guia/assets/banner-es.jpg)](https://inematds.github.io/happywan/guia/es/)
+[![HappyWan — video con IA gastando poco](guia/assets/banner-es.jpg)](https://inematds.github.io/happywan/guia/es/)
 
-**[Português](README.md) · [English](README.en.md) · [Español](README.es.md)**
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## Qué es
 
-Un kit gratuito para probar HappyWan, el generador y editor de video de Alibaba. Mira los clips comparativos publicados junto con sus prompts y aprende a revisar lo que entrega la IA. Usa la calculadora para saber cuánto te cuesta cada escena que puedes aprovechar.
+**Quieres hacer video con IA sin pagar por intentos que terminan en la basura.** Este kit gratuito trae cuatro cosas:
+
+- **los clips**: videos de HappyWan publicados con su pedido, y qué mirar en cada uno;
+- **seis pedidos listos**: objeto, producto, cambio de fondo, continuación y diálogo, cada uno con lo que hay que revisar para aprobar;
+- **la calculadora**: cuánto cuesta cada intento y la escena que sí aprovechas;
+- **la ficha de evaluación**: una hoja de cálculo para anotar puntajes, costo y lo que se aprobó.
+
+El kit no genera video ni pide clave. La generación ocurre en el sitio que elijas, con los créditos de ese sitio. HappyWan es el generador y editor de video de Alibaba (cuarta generación de la familia Wan): hace de 2 a 45 segundos en una generación, con sonido.
+
+## 📖 Guía de uso
+
+Guía completa (landing + paso a paso): **https://inematds.github.io/happywan/guia/es/**
 
 - [Guía](https://inematds.github.io/happywan/guia/es/) y [calculadora en portugués](https://inematds.github.io/happywan/kit/)
 - [Investigación con fuentes y precios](PESQUISA.md)
@@ -19,7 +30,7 @@ Un kit gratuito para probar HappyWan, el generador y editor de video de Alibaba.
 3. Estima el costo de la primera ronda, incluidas las referencias de video si el proveedor cobra por ellas.
 4. Compara los primeros resultados en las mismas condiciones y calcula el costo por escena aprovechable.
 
-## Instalación local
+## Instalación técnica
 
 ```sh
 git clone https://github.com/inematds/happywan.git

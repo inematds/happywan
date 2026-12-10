@@ -1,35 +1,610 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Best AI for Video - HappyWan · INEMA.CLUB</title><meta name="description" content="HappyWan is Alibaba’s video generator and editor. You can direct up to 45 seconds in a single generation and compare the results before paying for a longer scene.">
+<!DOCTYPE html>
+<!--
+  English guide to the "HappyWan" kit (Alibaba's video generator and editor). Other versions: ../ and ../es/.
+  Sources: README, PESQUISA.md (Dec 9, 2026), exemplos/PROMPTS.md, and the kit/ calculator (8 scenarios checked with tools/checar.mjs).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HappyWan — AI video on a budget: price the scene you keep</title>
+<meta name="description" content="Free kit from INEMA. Every attempt with a video generator costs money, and some clips end up in the trash. Watch published HappyWan clips, use six ready-to-copy prompts, and calculate what you pay for each scene you keep.">
+<meta property="og:title" content="HappyWan — AI video on a budget">
+<meta property="og:description" content="You pay for each bad clip. Price the scene you keep. Get the free kit online at inema.club.">
 <meta property="og:image" content="https://inematds.github.io/happywan/guia/assets/banner-en.jpg">
-<link rel="canonical" href="https://inematds.github.io/happywan/guia/en/"><link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/happywan/guia/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/happywan/guia/en/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/happywan/guia/es/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Sora:wght@700;800&display=swap" rel="stylesheet"><style>
-:root{color-scheme:dark;--bg:#0c0c10;--card:#181822;--text:#f8f7fa;--mut:#c9c7d0;--line:#3b3948;--fill:#facc15;--accent:#facc15;--sky:#7dd3fc;--pro:#cbd5e1}
-body.light{color-scheme:light;--bg:#fffaf2;--card:#fff;--text:#222021;--mut:#544e4c;--line:#ded6c9;--accent:#854d0e;--sky:#075985;--pro:#92400e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1.04rem/1.6 Inter,system-ui,sans-serif}h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.12;letter-spacing:-.035em;margin:0}p{color:var(--mut);max-width:78ch}a{color:var(--accent);text-underline-offset:4px}button{font:inherit;cursor:pointer}img{display:block;width:100%;height:auto;border-radius:13px}header{border-bottom:1px solid var(--line)}.wrap{width:min(1130px,92vw);margin:auto}nav{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;font-size:.9rem;min-height:60px}nav a{text-decoration:none}nav .brand{font-weight:790;color:var(--sky)}nav .pro{color:var(--pro)}nav .languages{margin-left:auto;display:flex;gap:5px}nav .languages a{padding:0 .35em}nav [aria-current]{border:1px solid var(--line);border-radius:4px}#theme{background:var(--card);border:1px solid var(--line);border-radius:4px;color:var(--text);min-width:32px}button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset:4px}
-.hero{padding:44px 0 38px;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,50px);align-items:center}.hero h1{font-size:clamp(2.45rem,6vw,4.7rem);max-width:14ch}.eyebrow{color:var(--accent);font-weight:800;font-size:.88rem;letter-spacing:.10em}.scope{font-size:.93rem}.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.button{display:inline-flex;align-items:center;min-height:44px;background:var(--fill);border:0;color:#171302;font-weight:800;text-decoration:none;padding:.55em .8em;border-radius:8px}
-section{padding:36px 0;border-top:1px solid var(--line)}h2{font-size:clamp(1.65rem,4vw,2.5rem)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:17px}.card h3{font-size:1.15rem}
-video{display:block;background:var(--bg);border-radius:10px;width:100%;aspect-ratio:16/9}figure{margin:20px 0 0;max-width:760px}.row{margin-bottom:13px;display:grid;grid-template-columns:minmax(105px,30%) 1fr 60px;align-items:center;gap:10px}.meter{height:16px;border-radius:5px;background:var(--line);overflow:hidden}.meter b{display:block;width:var(--w);height:100%;background:var(--fill)}figcaption{margin-top:10px;font-size:.92rem;color:var(--mut)}
-blockquote{border-left:4px solid var(--fill);margin:14px 0;padding:16px;background:var(--card);max-width:76ch}footer{border-top:1px solid var(--line);padding:26px 0 42px}.grade{margin-top:24px}.links{display:flex;flex-wrap:wrap;gap:.85rem}.status{margin-left:8px;font-size:.9rem}
-@media(max-width:720px){.hero{grid-template-columns:1fr;padding:26px 0 30px}.grid{grid-template-columns:1fr}.jump{display:none}nav .languages{margin-left:0}section{padding:28px 0}}
-</style></head><body>
-<header><nav class="wrap"><a href="#top">HappyWan</a><a href="https://inema.club" class="brand">INEMA.CLUB</a><a href="https://inema.pro" class="pro">PRO</a><a class="jump" href="#demos">View the examples</a><a class="jump" href="#custos">Calculate the cost per scene</a><div class="languages"><a href="../" hreflang="pt">PT</a><a href="../en/" hreflang="en" aria-current="page">EN</a><a href="../es/" hreflang="es">ES</a></div><button id="theme" aria-label="Toggle theme" aria-pressed="false">◐</button><a href="https://github.com/inematds/happywan">GitHub</a></nav></header>
-<main class="wrap" id="top">
-<div class="hero"><div><p class="eyebrow">HAPPYWAN · INEMA KIT</p><h1>The Best AI for Video - HappyWan</h1><p>HappyWan is Alibaba’s video generator and editor. You can direct up to 45 seconds in a single generation and compare the results before paying for a longer scene.</p><p class="scope">It ranked first on Higgsfield’s own leaderboard and second overall on Renoise, where it took the top spot when given a reference video.</p><div class="actions"><a class="button" href="#demos">View the examples</a><a href="../../kit/">Calculate the cost per scene</a></div></div><img src="../assets/banner-en.jpg" alt="Cinema camera facing a moving strip of film" width="1400" height="788"></div>
-<section id="resumo"><h2>What it is</h2><p>A free kit for trying HappyWan, Alibaba’s video generator and editor. Watch published comparison clips with their prompts and learn how to review the AI’s output. Use the calculator to find out how much you spend per usable scene.</p><a href="https://github.com/inematds/happywan/blob/main/PESQUISA.md">Read the research and sources</a><img class="grade" src="../assets/banner-grade-en.jpg" alt="Chart showing the steps of the test" width="1400" height="490" loading="lazy"></section>
-<section id="teste"><h2>Where it stands out</h2><figure><div class="row"><span>Video input</span><span class="meter" aria-hidden="true"><b style="--w:75.6%"></b></span><strong>75.6%</strong></div><div class="row"><span>Starting image</span><span class="meter" aria-hidden="true"><b style="--w:62.3%"></b></span><strong>62.3%</strong></div><div class="row"><span>Text only</span><span class="meter" aria-hidden="true"><b style="--w:46.3%"></b></span><strong>46.3%</strong></div><figcaption>Results by input type in the Renoise Arena on December 5, 2026. Each percentage is the share of pairwise comparisons in which voters preferred HappyWan. The overall ranking in the other arena is based on different votes and prompts. <a href="https://renoise.ai/blog/happywan-benchmark">Benchmark source</a></figcaption></figure></section>
-<section id="custos"><h2>What a trial costs</h2><p>In the AI/ML API test with 10-second clips at 720p, the first attempt cost US$1.00 with HappyWan, US$1.57 with Kling 4.0, and US$2.09 with Seedance 2.5. When editing an input video, you may be charged for both the input and output durations.</p><p>If you make three US$1.00 attempts and approve one scene, the cost per usable scene is US$3.00. The calculator shows the difference.</p><div class="actions"><a class="button" href="../../kit/">Calculate the cost per scene</a><a href="https://aimlapi.com/blog/happy-wan-vs-seedance-2-5-vs-kling-4-0">See the test and its settings</a></div></section>
-<section id="demos"><h2>Watch the clips and compare the results</h2><figure>
-<video controls playsinline preload="none" aria-label="HappyWan · AI/ML API"><source src="https://cdn.prod.website-files.com/65b8f36fa600366bc7cf9a67/6b170b26c6188232e476bbc3_happy-wan-dinosaurs-silent.mp4" type="video/mp4"></video>
-<figcaption>HappyWan · 720p · 10 s · AI/ML API. The prompt called for three shots: dinosaurs at the lagoon, an asteroid impact, and the same lagoon afterward. Compare the cuts at 3 and 6 s and watch for the tree when the camera returns. <a href="https://aimlapi.com/blog/happy-wan-vs-seedance-2-5-vs-kling-4-0">Outputs from all three models, with the full prompt</a></figcaption></figure>
-<div class="grid"><article class="card"><h3>Product swap</h3><p>See how the perfume bottle is replaced with a glass. Pause when the cap moves.</p><a href="https://renoise.ai/blog/happywan-benchmark">Watch at the source</a></article><article class="card"><h3>Rain and an asteroid impact</h3><p>Watch the first outputs from three models. Check the order of events and whether the setting is still recognizable when the camera returns.</p><a href="https://aimlapi.com/blog/happy-wan-vs-seedance-2-5-vs-kling-4-0">Watch at the source</a></article><article class="card"><h3>Dialogue and an ad</h3><p>Listen for the changes in voice and check what each take preserves from the references.</p><a href="https://higgsfield.ai/blog/happy-wan-prompt-guide">Watch at the source</a></article><article class="card"><h3>Frames, editing, and extension</h3><p>Watch one video per mode and choose the one that fits your scene.</p><a href="https://higgsfield.ai/happy-wan">Watch at the source</a></article></div></section>
-<section id="comecar"><h2>Run your first test</h2><p>Open the examples and the calculator in your browser. Using the generator is optional and takes place on the provider you choose.</p><div class="grid"><article class="card"><h3>Choose what to test</h3><p>Decide what must come out right, whether it’s the shape of the object, the action, or the voice.</p></article><article class="card"><h3>Run a short test</h3><p>Check the six-second scene before making it longer.</p></article><article class="card"><h3>Compare using the same prompt</h3><p>Repeat the test with the competing model using the same duration, resolution, and audio settings.</p></article><article class="card"><h3>Count the approved scenes</h3><p>Record how many outputs made it into the edit and how much you spent in total.</p></article></div><blockquote>Create a six-second landscape test clip. Show a blue cup on a black countertop. A single drop creates one ripple. Keep the camera still. Sync the sound of the drop with the moment of impact. No music, text, or branding.</blockquote><button class="button" id="copy">Copy prompt</button><span class="status" id="status" role="status" data-ok="Prompt copied." data-error="Select the text to copy it."></span></section>
-</main><footer><div class="wrap links"><a href="https://inema.club">INEMA.CLUB</a><a href="https://github.com/inematds/happywan">GitHub</a><a href="https://github.com/inematds/happywan/blob/main/PLAYBOOK.en.md">Playbook</a><a href="https://github.com/inematds/happywan/blob/main/exemplos/PROMPTS.md">The six prompts</a></div></footer><script>
-const theme=document.querySelector('#theme');
-const setTheme=on=>{document.body.classList.toggle('light',on);theme.setAttribute('aria-pressed',String(on));};
-try{setTheme(localStorage.getItem('happywan-tema')==='light')}catch{}
-theme.addEventListener('click',()=>{const on=!document.body.classList.contains('light');setTheme(on);try{localStorage.setItem('happywan-tema',on?'light':'dark')}catch{}});
-document.querySelector('#copy').addEventListener('click',async()=>{const text=document.querySelector('blockquote');const status=document.querySelector('#status');try{await navigator.clipboard.writeText(text.textContent);status.textContent=status.dataset.ok}catch{const range=document.createRange();range.selectNodeContents(text);window.getSelection().removeAllRanges();window.getSelection().addRange(range);status.textContent=status.dataset.error}});
-</script></body></html>
+<link rel="canonical" href="https://inematds.github.io/happywan/guia/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/happywan/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/happywan/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/happywan/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  /* clipes e custos (HappyWan) */
+  .clipe{margin:26px 0 0;max-width:860px}
+  .clipe video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:#000}
+  .clipe figcaption{margin-top:10px;color:var(--mut);font-size:.93rem}
+  .cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+  .cards2 .bloco p{color:var(--mut);font-size:.97rem}
+  .barras{margin-top:22px;display:grid;gap:12px;max-width:760px}
+  .barra{display:grid;grid-template-columns:minmax(110px,30%) minmax(0,1fr) 88px;gap:12px;align-items:center;font-size:.97rem}
+  .medidor{height:16px;border-radius:5px;background:var(--line);overflow:hidden}
+  .medidor b{display:block;height:100%;width:var(--w);background:var(--fill)}
+  .barra strong{font-family:Sora,sans-serif;text-align:right;white-space:nowrap}
+  .fonte{font-size:.93rem;margin-top:14px;color:var(--mut)}
+  .teste{margin-top:22px;border-left:4px solid var(--fill);background:var(--card);border-radius:10px;padding:16px 18px}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .duas,.cards2{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .barra{grid-template-columns:minmax(0,1fr) auto}
+    .barra .medidor{grid-column:1 / -1;grid-row:2}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎬 HappyWan</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections">
+    <a href="#clipes">Clips</a><a href="#custos">Costs</a><a href="#importantes">Key questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a>
+  </nav>
+  <span class="lang" aria-label="Language">
+    <a href="../">PT</a> <a class="on" aria-current="true" href="./">EN</a> <a href="../es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOP ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="nm">HappyWan</span> <span class="esp">AI video on a budget</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">You pay for each bad clip.</span> <span class="l">Test with 6 seconds.</span> <span class="l"><em>Price the scene you keep.</em></span></span>
+    </h1>
+    <p class="lead">Every attempt with a video generator costs money, and some clips end up in the trash. HappyWan, Alibaba's video generator and editor, can make up to 45 seconds at a time. This free kit has published clips, six ready-to-copy prompts, and a calculator to tell you what you pay for each scene you keep.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-en.jpg" alt="HappyWan guide to AI video on a budget, with a short test and the cost per scene you keep" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="../../kit/">Calculate the cost per scene
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a class="btn ghost" href="#clipes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Watch the clips</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free. The calculator opens in your browser without an account or an access key.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Generate clips on the site you choose, then use the kit to compare them.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>In a published test for a 10-second clip at 720p, HappyWan cost $1.00. The competing models cost $1.57 and $2.09.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="A movie camera on a blue cart racing along a track made of film" width="1100" height="619"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== IN ONE SENTENCE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">IN ONE SENTENCE</p>
+  <p class="frase"><strong>You want to make AI videos without spending money on clips you'll throw away.</strong> This free kit gives you four things.</p>
+  <ul class="tres-j">
+    <li><b>The clips</b> show published HappyWan videos with their prompts and what to look for in each one.</li>
+    <li><b>Six ready-to-copy prompts</b> cover objects, products, background swaps, scene extensions, and dialogue. Each tells you what to check before keeping the clip.</li>
+    <li><b>The calculator</b> shows what you pay per attempt and per scene you keep.</li>
+    <li><b>The scorecard</b> is a spreadsheet for tracking scores, costs, and which clips you kept.</li>
+  </ul>
+  <p class="mut">The kit works without an access key. Use credits on the site you choose to generate your clips.</p>
+
+  <h2 style="margin-top:44px">What is HappyWan?</h2>
+  <p class="sub">It's the fourth generation of Alibaba's Wan family of AI video models. It makes videos from 2 to 45 seconds, with speech, background sounds, and music. You can start with text, a first and last image, or your own references. It supports up to 50 images, 10 videos, and 10 audio clips. You can also edit or extend a video you already have. There are two versions. Standard is the base version, and Prime is faster and costs more.</p>
+  <p class="analogia"><b>Think of a print shop.</b> You pay for every proof, even one that comes out crooked. Add up what you spent on proofs to see what it cost to get a print you could approve. The kit does the same for video.</p>
+</div></div></section>
+
+<!-- ========== WHO IT IS FOR ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">WHO IT IS FOR</p>
+  <h2>This is for you if…</h2>
+  <div class="publicos">
+    <article class="pub"><img class="quem-img" src="../assets/quem-criador.jpg" alt="A content creator in a small studio with a blue insulated tumbler in front of a phone on a tripod" loading="lazy" width="760" height="507">
+      <h3>You make product or social media videos</h3>
+      <p>You want a short clip that makes your product look good without burning through a month's worth of credits.</p>
+      <p class="usa">Use <b>the six prompts</b> and <b>the clips</b></p></article>
+    <article class="pub"><img class="quem-img" src="../assets/quem-editor.jpg" alt="A video editor compares the same shot with two different backgrounds on two monitors" loading="lazy" width="760" height="507">
+      <h3>You have a video and want to change part of it</h3>
+      <p>You want to swap the background, extend a scene, or connect two frames. You want to know what to check so you can keep the rest of the scene intact.</p>
+      <p class="usa">Use <b>the prompts for editing and extending clips</b></p></article>
+    <article class="pub"><img class="quem-img" src="../assets/quem-orcamento.jpg" alt="A producer checks a bar chart on a tablet with clapperboards on the table" loading="lazy" width="760" height="507">
+      <h3>You pay the bills and compare models</h3>
+      <p>HappyWan, Kling, Seedance, Veo. You want to give them the same prompt and see what each one costs per scene you can keep.</p>
+      <p class="usa">Use <b>the calculator</b> and <b>the scorecard</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="For your first test, pick what has to go right, make a short clip, compare models with the same prompt, and count the clips you keep" loading="lazy" width="1400" height="490"></figure>
+  <hr class="risco">
+  <p class="kicker">HOW IT WORKS</p>
+  <h2>From prompt to a scene you can keep in 4 steps</h2>
+  <p class="sub">Use the calculator and prompts here. Make the video on the site you choose.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Pick what has to go right</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Pick one of the six prompts. Before you generate a clip, decide what has to look or sound right, such as the object's shape, the action, or the voice.</p></div>
+      <p class="porque"><span>Why</span>When you haven't decided what to keep, every clip can look “almost good enough,” and you end up paying for another try.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Check the cost before you generate</h3></header>
+      <div class="quem"><span class="tag prog">The program</span><p>The calculator shows the cost per attempt based on resolution, length, and site. The default is $1.00 for a 10-second attempt at 720p.</p></div>
+      <p class="porque"><span>Why</span>Some editing tools charge for both the video you upload and the one you get back. Check before you pay.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Run a short test</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Generate about six seconds of the hardest part on the site you use.</p></div>
+      <div class="quem"><span class="tag ia">The AI</span><p>HappyWan gives you the clip with sound.</p></div>
+      <p class="porque"><span>Why</span>If the hard part fails in 6 seconds, it'll fail in 45 seconds and cost seven times as much.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Compare models and count the clips you keep</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Use the same prompt with another model. Keep the length, resolution, and sound settings the same. Record the total cost and how many clips made it into your edit.</p></div>
+      <p class="porque"><span>Why</span>The cost per scene you keep includes the money you spent on attempts you had to discard.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== THE CLIPS ========== -->
+<section id="clipes"><div class="wrap">
+  <p class="kicker">THE CLIPS</p>
+  <h2>See what HappyWan makes before you pay</h2>
+  <p class="sub">People who tested HappyWan published these videos alongside their prompts. The kit tells you where to pause and what to check in each clip.</p>
+  <figure class="clipe">
+    <video controls playsinline preload="none" aria-label="HappyWan clip showing dinosaurs at a pond and an asteroid impact"><source src="https://cdn.prod.website-files.com/65b8f36fa600366bc7cf9a67/6b170b26c6188232e476bbc3_happy-wan-dinosaurs-silent.mp4" type="video/mp4"></video>
+    <figcaption>HappyWan · 720p · 10 seconds · no sound. The prompt asked for three shots. First you see dinosaurs at a pond, then an asteroid hits, and then the camera returns to the pond. The cuts come around 3 and 6 seconds. Check whether you can still recognize the pond and the tree when the camera returns. <a href="https://aimlapi.com/blog/happy-wan-vs-seedance-2-5-vs-kling-4-0" target="_blank" rel="noopener">Clips from all three models with the full prompt</a>.</figcaption>
+  </figure>
+  <div class="cards2">
+    <div class="bloco"><h3>Product swap</h3><p>A perfume bottle turns into an insulated tumbler in the same clip. Pause when the lid moves and check where the finger touches it.</p><p><a href="https://renoise.ai/blog/happywan-benchmark" target="_blank" rel="noopener">View the source</a></p></div>
+    <div class="bloco"><h3>Rain and an asteroid impact</h3><p>These are the first clips three models made with the same prompt. Check the order of events and what the scene looks like when the camera returns.</p><p><a href="https://aimlapi.com/blog/happy-wan-vs-seedance-2-5-vs-kling-4-0" target="_blank" rel="noopener">View the source</a></p></div>
+    <div class="bloco"><h3>Dialogue and an ad</h3><p>The examples come with their prompts. In the dialogue, listen for voices swapping lines or music the prompt never asked for.</p><p><a href="https://higgsfield.ai/blog/happy-wan-prompt-guide" target="_blank" rel="noopener">View the source</a></p></div>
+    <div class="bloco"><h3>Generate, edit, and extend</h3><p>See a demo for each way to use HappyWan. The demos show how each mode works. They don't report how many attempts succeeded.</p><p><a href="https://higgsfield.ai/happy-wan" target="_blank" rel="noopener">View the source</a></p></div>
+    <div class="bloco"><h3>Seven shots in 45 seconds</h3><p>A single run uses four references for clothing, a backpack, an object, and the setting. Check whether they stay consistent from shot to shot.</p><p><a href="https://higgsfield.ai/blog/happy-wan-prompt-guide#multi-shot-scene-and-references-mode" target="_blank" rel="noopener">View the source</a></p></div>
+    <div class="bloco"><h3>A continuous scene and wait times</h3><p>Here's another 45-second sample. At launch, a 10-second clip at 720p took 119 seconds with Prime and 390 seconds with Standard, including time in the queue.</p><p><a href="https://varg.ai/how-to/skills/happy-wan" target="_blank" rel="noopener">View the source</a></p></div>
+  </div>
+</div></section>
+
+<!-- ========== WHAT IT COSTS ========== -->
+<section id="custos"><div class="wrap">
+  <p class="kicker">WHAT IT COSTS</p>
+  <h2>What you pay per attempt and per scene you keep</h2>
+  <p class="sub">A published test used two prompts for 10-second clips at 720p. Here's what each model charged for the first attempt.</p>
+  <div class="barras" aria-label="Cost of the first attempt for a 10-second clip at 720p">
+    <div class="barra"><span>HappyWan</span><span class="medidor" aria-hidden="true"><b style="--w:47.8%"></b></span><strong>$1.00</strong></div>
+    <div class="barra"><span>Kling 4.0</span><span class="medidor" aria-hidden="true"><b style="--w:75.1%"></b></span><strong>$1.57</strong></div>
+    <div class="barra"><span>Seedance 2.5</span><span class="medidor" aria-hidden="true"><b style="--w:100%"></b></span><strong>$2.09</strong></div>
+  </div>
+  <p class="fonte">These prices apply to the platform, prompts, and date of the <a href="https://aimlapi.com/blog/happy-wan-vs-seedance-2-5-vs-kling-4-0" target="_blank" rel="noopener">AI/ML API test</a>.</p>
+  <p class="analogia"><b>Count all the attempts.</b> If you spend $1.00 on each of three attempts and keep one scene, that scene costs you $3.00. A competing model may cost less if it gets the scene right on the first try. Run your own test to find out.</p>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>Where to generate</th><th>List price (Dec 9, 2026)</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><th>Alibaba, Singapore, Standard</th><td>$0.05 / $0.10 / $0.20 per second at 480p / 720p / 1080p</td><td>45 seconds at 720p costs $4.50. A 10-second edit at 1080p with 10 seconds in and 10 seconds out costs $4.00.</td></tr>
+      <tr><th>Alibaba, Singapore, Prime</th><td>$0.14 per second at 720p</td><td>Faster and more expensive</td></tr>
+      <tr><th>fal, Standard</th><td>$0.05 / $0.10 / $0.20 per second</td><td>Announced a 50% launch discount through Dec 14</td></tr>
+      <tr><th>Higgsfield, Standard</th><td>1.75 / 3.5 / 6.75 credits per second</td><td>10 seconds at 720p costs 35 credits.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fonte">Taxes, your plan, exchange rates, and discarded clips affect the total. The kit used published prices and paid for no video generation. See the sources in the <a href="https://github.com/inematds/happywan/blob/main/PESQUISA.md" target="_blank" rel="noopener">pricing research (in Portuguese)</a>.</p>
+  <div class="cta" style="margin-top:22px"><a class="btn" href="../../kit/">Calculate the cost per scene</a></div>
+</div></section>
+
+<!-- ========== KEY QUESTIONS ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">KEY QUESTIONS</p>
+  <h2>Three questions before you spend</h2>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>1</span>Is HappyWan the best video generator?</h3>
+  <p class="sub">It depends on what you give it. The rankings vary by task.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What the rankings say</h3>
+      <p>On Dec 8, HappyWan ranked 1st on the leaderboard run by Higgsfield, which sells access to it. On Renoise's arena, it ranked 2nd overall, just behind MAGI-2.</p>
+      <p class="medido">HappyWan had yet to appear on the Artificial Analysis text-to-video leaderboard on Dec 8.</p>
+    </div>
+    <div class="bloco">
+      <h3>Where it does best</h3>
+      <p class="mut">Share of votes for HappyWan on Renoise by input type (Dec 5, 2026)</p>
+      <div class="barras">
+        <div class="barra"><span>Input video</span><span class="medidor" aria-hidden="true"><b style="--w:75.6%"></b></span><strong>75.6%</strong></div>
+        <div class="barra"><span>Starting image</span><span class="medidor" aria-hidden="true"><b style="--w:62.3%"></b></span><strong>62.3%</strong></div>
+        <div class="barra"><span>Text only</span><span class="medidor" aria-hidden="true"><b style="--w:46.3%"></b></span><strong>46.3%</strong></div>
+      </div>
+    </div>
+  </div>
+  <p class="analogia"><b>Think of a car.</b> The car that wins on the highway may do worse in city traffic. If you're starting with text alone, try the same prompt with Seedance 2.5 or MAGI-2.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>2</span>How much will I actually spend?</h3>
+  <p class="sub">You'll almost always pay more than the per-second price suggests. The clips you throw away add up.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What adds to the bill</h3>
+      <ul class="lista">
+        <li><div><strong>Discarded attempts</strong><span>You pay for every attempt, good or bad.</span></div></li>
+        <li><div><strong>The video you upload for editing</strong><span>Alibaba bills for both the input and output videos based on the output resolution.</span></div></li>
+        <li><div><strong>The site and region</strong><span>The same scene can cost a different amount depending on where you generate it.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>How to spend less</h3>
+      <ul class="lista sim">
+        <li><div><strong>Test the hard part in 6 seconds</strong><span>Do this before asking for 45 seconds.</span></div></li>
+        <li><div><strong>Reuse the starting image you approved</strong><span>Do this before increasing the resolution or length.</span></div></li>
+        <li><div><strong>Simplify the action</strong><span>Hands, small objects, and several things moving at once are where the AI makes the most mistakes.</span></div></li>
+      </ul>
+    </div>
+  </div>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>3</span>Can I use someone else's face, voice, or video?</h3>
+  <p class="sub">Only with their permission. The kit's six prompts use your own photos and videos. Before uploading someone else's material, read the site's terms for privacy, permission to use their image and voice, and how long the site keeps your uploads.</p>
+  <p class="analogia"><b>Think of a poster.</b> You ask before putting someone's photo on it. The same goes for AI video, and it applies to their voice too.</p>
+  </div>
+</div></section>
+
+<!-- ========== BEFORE YOU START ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">BEFORE YOU START</p>
+  <h2>What you need and what to expect from the kit</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What you need</h3>
+      <ul class="lista sim">
+        <li><div><strong>A web browser.</strong><span>The calculator and clips open in your browser without an account or an access key. All 8 of 8 calculation tests passed on Dec 9, 2026.</span></div></li>
+        <li><div><strong>An account on a site that offers HappyWan if you want to make a video.</strong><span>You can use HappyWan directly on the Higgsfield site. Alibaba Cloud and fal offer access for developers. Each service charges its own credits.</span></div></li>
+        <li><div><strong>Photos, videos, and voice recordings that are yours or that you have permission to use.</strong><span>The kit's prompts are designed for your own material.</span></div></li>
+        <li><div><strong>Claude Code or Codex if you want help.</strong><span>These AI tools can read the kit and work on your computer with your permission.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>What to expect from the kit</h3>
+      <ul class="lista">
+        <li><div><strong>You generate the video on the site you choose.</strong><span>The kit itself uses none of your video credits.</span></div></li>
+        <li><div><strong>Prices can change.</strong><span>The listed prices are from Dec 9, 2026, and vary by site, region, plan, and taxes.</span></div></li>
+        <li><div><strong>Your results may differ from the demos.</strong><span>The published examples show what's possible. They don't report how many attempts succeeded.</span></div></li>
+        <li><div><strong>The top model depends on the task.</strong><span>Each leaderboard uses a different set of votes and prompts.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== IN PRACTICE ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">IN PRACTICE</p>
+  <h2>Paste this prompt into your AI to get started</h2>
+  <ol class="tres">
+    <li><p>Open <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> or <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> in a folder of your own.</p></li>
+    <li><p>Paste the prompt. The AI reads the kit and explains in plain English what HappyWan is and what it costs.</p></li>
+    <li><p>Say yes to let it open the calculator, help you choose one of the six prompts, and record the test result.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>Copy the text below and paste it into your AI.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+    </div>
+<pre id="pedidoTxt">Read the repository at https://github.com/inematds/happywan, including the README, the research in PESQUISA.md, and the six prompts in exemplos/PROMPTS.md. Explain in plain English what HappyWan is, how much it costs, and what I should check in the videos it makes. Wait for me to say yes before you install or change anything. Once I say yes, open the kit's calculator in my browser, help me pick one of the six prompts for my project, and calculate the cost of the first attempt and the cost per scene I keep on the site I use. After I generate the test clip, help me fill out the scorecard and compare it with another model using the same prompt.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="teste">
+    <p><strong>Paste this first test into your video generator</strong></p>
+    <p class="mut" style="margin-top:8px">Make a six-second landscape clip. Show a blue cup on a black countertop. A drop creates a single ripple. Keep the camera still. Sync the sound of the drop with the moment it hits. No music, text, or logos.</p>
+  </div>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Want to use it without installing anything?</h3><p class="mut">The <a href="../../kit/">cost-per-scene calculator</a> (in Portuguese) opens directly in your browser (verified Dec 9, 2026). Everything you type stays on your computer.</p></div>
+    <div class="bloco"><h3>Where can I download it?</h3><p class="mut">The kit contains web pages and a spreadsheet. Everything is in the <a href="https://github.com/inematds/happywan" target="_blank" rel="noopener">github.com/inematds/happywan</a> repository.</p></div>
+    <div class="bloco"><h3>Want the technical details?</h3><p class="mut">The <a href="https://github.com/inematds/happywan/blob/main/README.en.md#technical-setup" target="_blank" rel="noopener">README</a> has the commands and tests. To build the kit from scratch, see the <a href="https://github.com/inematds/happywan/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VIDEOS ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">VIDEOS</p>
+  <h2>Prefer to watch? See the kit in action</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="sub">The video walkthrough is in production. For now, watch <a href="#clipes">the HappyWan clips</a>.</p>
+</div></section>
+
+<!-- ========== MEASURED ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">MEASURED</p>
+  <h2>Results from published sources and the kit's tests</h2>
+  <div class="numeros">
+    <div class="numero"><b>1st</b><span>on Higgsfield's leaderboard on Dec 8, 2026, with 1,193 points and a 66.9% win rate. Higgsfield sells access to HappyWan.</span></div>
+    <div class="numero"><b>75.6%</b><span>of votes went to HappyWan in the Renoise arena when it received an input video (Dec 5, 2026). It placed 2nd overall.</span></div>
+    <div class="numero"><b>$1.00</b><span>for the first 10-second attempt at 720p in the AI/ML API test. Kling 4.0 cost $1.57 and Seedance 2.5 cost $2.09.</span></div>
+    <div class="numero"><b>8 of 8</b><span>cost calculations passed the kit's tests on Dec 9, 2026.</span></div>
+  </div>
+  <p class="sub" style="font-size:.93rem">The published results come from <a href="https://www.datacamp.com/blog/happy-wan" target="_blank" rel="noopener">DataCamp</a>, <a href="https://renoise.ai/blog/happywan-benchmark" target="_blank" rel="noopener">Renoise</a>, and <a href="https://aimlapi.com/blog/happy-wan-vs-seedance-2-5-vs-kling-4-0" target="_blank" rel="noopener">AI/ML API</a>. See all sources and what each number covers in the <a href="https://github.com/inematds/happywan/blob/main/PESQUISA.md" target="_blank" rel="noopener">research (in Portuguese)</a>.</p>
+</div></section>
+
+<!-- ========== QUESTIONS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">QUESTIONS</p>
+  <h2>Questions before you get started</h2>
+  <div class="faq">
+    <details><summary>Do I need to know how to code?</summary><p>No. The calculator and clips open in your browser, and you can copy the prompts as plain text. If you code, you can use Alibaba Cloud or fal. The README has the commands.</p></details>
+    <details><summary>Does it cost anything?</summary><p>The kit is free and open. You pay the site you choose to make the video. On Dec 9, 2026, Alibaba listed prices from $0.05 to $0.20 per second, depending on the resolution.</p></details>
+    <details><summary>Does the kit make the video for me?</summary><p>You make the video on the site you use. Then return to the kit to compare results and calculate the cost.</p></details>
+    <details><summary>Where can I use HappyWan?</summary><p>You can use HappyWan directly on Higgsfield's site. Alibaba Cloud and fal offer access for developers. Check the price on the Generate button before each try.</p></details>
+    <details><summary>Standard or Prime?</summary><p>Prime is faster and costs more. There's no evidence that it follows prompts better. Start with Standard.</p></details>
+    <details><summary>How long can a clip be?</summary><p>You can make 2 to 45 seconds in one run at 480p, 720p, or 1080p. Extending a video takes another run. Check how the new clip joins the original.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== CLOSING ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>How much have you paid for AI videos you threw away?</h2>
+  <p>Use the free HappyWan kit online at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>.</p>
+  <div class="cta"><a class="btn" href="../../kit/">Calculate the cost per scene</a></div>
+  <p class="tresv"><a href="https://github.com/inematds/happywan/blob/main/exemplos/PROMPTS.md" target="_blank" rel="noopener">The six prompts (in Portuguese)</a><a href="https://github.com/inematds/happywan/blob/main/PESQUISA.md" target="_blank" rel="noopener">Research with sources (in Portuguese)</a><a href="https://github.com/inematds/happywan/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/happywan" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>HappyWan · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/happywan" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+
+<script>
+/* Textos da interface (traduzir nas versões en/ e es/) */
+var T={temaClaro:'Light theme',temaEscuro:'Dark theme',copiado:'Copied',avisoCopiado:'Prompt copied.',selecione:'Select and copy the text'};
+(function(){
+  var K='happywan-tema', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+</script>
+</body>
+</html>
