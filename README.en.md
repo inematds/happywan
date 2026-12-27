@@ -30,6 +30,33 @@ Full guide (landing + step by step): **https://inematds.github.io/happywan/guia/
 3. Estimate the cost of the first round, including video references when the provider charges for them.
 4. Compare the first outputs under the same conditions and calculate the cost per usable scene.
 
+## How much it costs
+
+The guide and the kit are free. The site you choose to generate your video is what charges you, and every attempt counts, even one you can't use. On Dec 9, 2026, Alibaba's list price (Singapore, Standard) was $0.10 per second at 720p. Check the price on the official site.
+
+- **🧠 AI:** Optional: Claude Code or Codex reads the kit and helps you adapt the prompts. This uses your plan's limit.
+- **⚙️ Software, no AI:** The calculator includes five reference scenarios and runs in your browser. It and the scorecard need no account or access key and use no AI.
+- **🔌 External service:** The kit doesn't call any API. The generation site charges for generation: the kit's table uses dollars for Alibaba and fal, and credits for Higgsfield.
+
+## What’s in the kit
+
+This kit helps you plan videos with HappyWan, estimate what you'll spend before you generate, and find out what each scene you kept cost. Here’s what you get:
+
+**The main pieces**
+
+- **[Cost-per-scene calculator](kit/index.html)**: works out the cost per scene from the durations you enter; for Alibaba and fal, it adds the seconds of input video you enter to the seconds of generated video.
+- **[Calculator price table](kit/precos.mjs)**: holds five reference scenarios, by second and resolution; the two Higgsfield ones only apply without input video.
+- **[Six ready-to-copy prompts (in Portuguese)](exemplos/PROMPTS.md)**: gives you text to copy for objects, products, long takes, background swaps, scene extensions, and dialogue, with what to check.
+- **[Scorecard](exemplos/avaliacao.csv)**: opens as a blank spreadsheet, with columns for scores from 0 to 2, cost, wait time, and approval for each attempt.
+
+**What else is included**
+
+- **[Comparison guide (in Portuguese)](exemplos/PROMPTS.md)**: explains in five steps how to test the same prompt on different models and compare the cost of the clips you keep.
+- **[Research with sources and prices (in Portuguese)](PESQUISA.md)**: brings together features, leaderboards, prices, and tips on when to choose each model, with links to the sources.
+- **[Clips to watch (in Portuguese)](PESQUISA.md)**: points you to videos already published on other sites and tells you what to look for in them, such as cuts, objects, and voices.
+- **[Playbook in three languages](PLAYBOOK.en.md)**: shows you how to open the kit on your computer, with Python 3, and go from prompt to reviewed scene in four steps.
+- **[Math test](tools/checar.mjs)**: checks eight calculation cases from the calculator and warns you if any of them fail; it requires Node, which runs the test.
+
 ## Technical setup
 
 ```sh

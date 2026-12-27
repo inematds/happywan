@@ -30,6 +30,33 @@ Guía completa (landing + paso a paso): **https://inematds.github.io/happywan/gu
 3. Estima el costo de la primera ronda, incluidas las referencias de video si el proveedor cobra por ellas.
 4. Compara los primeros resultados en las mismas condiciones y calcula el costo por escena aprovechable.
 
+## Cuánto cuesta
+
+La guía y el kit son gratis. Quien cobra es el sitio que elijas para generar el video, y cada intento cuenta, incluso el que no sirve. El 09/12/2026, el precio de lista de Alibaba (Singapur, Standard) era de US$ 0,10 por segundo en 720p. Confirma el precio en el sitio oficial.
+
+- **🧠 IA:** Opcional: Claude Code o Codex lee el kit y te ayuda a adaptar las instrucciones. Eso gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** La calculadora trae cinco escenarios de referencia y funciona en el navegador. Ni la calculadora ni la ficha de evaluación piden cuenta o clave, y no gastan IA.
+- **🔌 Servicio externo:** El kit no llama a ninguna API. El sitio generador cobra por la generación: la tabla del kit usa dólares para Alibaba y fal, y créditos para Higgsfield.
+
+## Qué incluye el kit
+
+Este kit te ayuda a planear videos con HappyWan, estimar el gasto antes de generar y saber cuánto te costó cada escena que aprovechaste. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Calculadora de costo por escena](kit/index.html)**: calcula el costo por escena con las duraciones que escribes; en los casos de Alibaba y fal, suma los segundos de video de entrada que indicas a los segundos de video generado.
+- **[Tabla de precios de la calculadora](kit/precos.mjs)**: guarda cinco casos de referencia, por segundo y resolución; los dos de Higgsfield solo valen sin video de entrada.
+- **[Seis instrucciones listas (en portugués)](exemplos/PROMPTS.md)**: trae textos para copiar: objeto, producto, toma larga, cambio de fondo, continuación y diálogo, con lo que debes revisar.
+- **[Ficha de evaluación](exemplos/avaliacao.csv)**: se abre como una hoja de cálculo en blanco, con columnas para las calificaciones de 0 a 2, el costo, la espera y la aprobación de cada intento.
+
+**Qué más incluye**
+
+- **[Guía de comparación (en portugués)](exemplos/PROMPTS.md)**: explica en cinco pasos cómo probar las mismas instrucciones en distintos modelos y comparar el costo de lo que aprobaste.
+- **[Investigación con fuentes y precios (en portugués)](PESQUISA.md)**: reúne funciones, clasificaciones, precios y consejos sobre cuándo elegir cada modelo, con los enlaces a las fuentes.
+- **[Clips para ver (en portugués)](PESQUISA.md)**: señala videos ya publicados en otros sitios y dice qué conviene revisar en ellos, como cortes, objetos y voces.
+- **[Playbook en tres idiomas](PLAYBOOK.es.md)**: enseña a abrir el kit en la computadora, con Python 3, y a ir de las instrucciones a la escena revisada en cuatro pasos.
+- **[Prueba de los cálculos](tools/checar.mjs)**: verifica ocho casos de cálculo de la calculadora y avisa si alguno falla; necesita Node, que ejecuta la prueba.
+
 ## Instalación técnica
 
 ```sh

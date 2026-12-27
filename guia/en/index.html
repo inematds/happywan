@@ -253,7 +253,7 @@
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Sections">
-    <a href="#clipes">Clips</a><a href="#custos">Costs</a><a href="#importantes">Key questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a>
+    <a href="#clipes">Clips</a><a href="#precos">Costs</a><a href="#importantes">Key questions</a><a href="#kit">What’s in the kit</a><a href="#comecar">In practice</a><a href="#prova">Measured</a>
   </nav>
   <span class="lang" aria-label="Language">
     <a href="../">PT</a> <a class="on" aria-current="true" href="./">EN</a> <a href="../es/">ES</a>
@@ -290,7 +290,7 @@
 
 <!-- ========== IN ONE SENTENCE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
-  <p class="kicker">IN ONE SENTENCE</p>
+  <p class="kicker">What this kit is for</p>
   <p class="frase"><strong>You want to make AI videos without spending money on clips you'll throw away.</strong> This free kit gives you four things.</p>
   <ul class="tres-j">
     <li><b>The clips</b> show published HappyWan videos with their prompts and what to look for in each one.</li>
@@ -377,7 +377,7 @@
 </div></section>
 
 <!-- ========== WHAT IT COSTS ========== -->
-<section id="custos"><div class="wrap">
+<section id="precos"><div class="wrap">
   <p class="kicker">WHAT IT COSTS</p>
   <h2>What you pay per attempt and per scene you keep</h2>
   <p class="sub">A published test used two prompts for 10-second clips at 720p. Here's what each model charged for the first attempt.</p>
@@ -462,6 +462,26 @@
 </div></section>
 
 <!-- ========== BEFORE YOU START ========== -->
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free. The site you choose to generate your video is what charges you, and every attempt counts, even one you can't use. On Dec 9, 2026, Alibaba's list price (Singapore, Standard) was $0.10 per second at 720p. Check the price on the official site.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>Optional: Claude Code or Codex reads the kit and helps you adapt the prompts. This uses your plan's limit.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>The calculator includes five reference scenarios and runs in your browser. It and the scorecard need no account or access key and use no AI.</p></div>
+<div class="cu-c"><h3>🔌 External service</h3><p>The kit doesn't call any API. The generation site charges for generation: the kit's table uses dollars for Alibaba and fal, and credits for Higgsfield.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Choose one of the six ready-to-copy prompts</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Adapt the prompt with your AI (optional)</td><td data-l="Who does it">🧠 Claude Code or Codex</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model in your open session</td></tr>
+<tr><td data-l="Step">Calculate the cost before generating</td><td data-l="Who does it">⚙️ calculator in your browser</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Generate the video on the site you choose</td><td data-l="Who does it">🔌 generation site, outside the kit</td><td data-l="What it uses">charges per second generated; may add the seconds of the source or reference video, depending on the service and mode</td><td data-l="Where to change the model">on the generation site itself, among the options it offers</td></tr>
+<tr><td data-l="Step">Check the video and record scores and cost</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+</table></div>
+<p class="cu-n">In the Alibaba and fal scenarios, the calculator adds the seconds of input video you enter to the seconds of generated video; you only type in the durations, without uploading any file. Prices are from Dec 9, 2026, are stored in <code>kit/precos.mjs</code>, and don't include taxes or discounts. Higgsfield prices apply only to generation without input video: if there is one, the calculator won't run the numbers. For fal, the kit only includes the Standard version.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
   <p class="kicker">BEFORE YOU START</p>
   <h2>What you need and what to expect from the kit</h2>
@@ -488,6 +508,33 @@
 </div></section>
 
 <!-- ========== IN PRACTICE ========== -->
+<section id="kit"><div class="wrap">
+<p class="kicker">What’s in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you plan videos with HappyWan, estimate what you'll spend before you generate, and find out what each scene you kept cost. You get everything in the list below. The kit is free; the site you choose charges for generation: in the table, Alibaba and fal are listed in dollars and Higgsfield in credits.</p>
+<div class="duas">
+<div class="bloco">
+<h3>The main pieces</h3>
+<ul class="lista sim">
+<li><div><strong>Cost-per-scene calculator</strong><span>works out the cost per scene from the durations you enter; for Alibaba and fal, it adds the seconds of input video you enter to the seconds of generated video.</span></div></li>
+<li><div><strong>Calculator price table</strong><span>holds five reference scenarios, by second and resolution; the two Higgsfield ones only apply without input video.</span></div></li>
+<li><div><strong>Six ready-to-copy prompts (in Portuguese)</strong><span>gives you text to copy for objects, products, long takes, background swaps, scene extensions, and dialogue, with what to check.</span></div></li>
+<li><div><strong>Scorecard</strong><span>opens as a blank spreadsheet, with columns for scores from 0 to 2, cost, wait time, and approval for each attempt.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What else is included</h3>
+<ul class="lista sim">
+<li><div><strong>Comparison guide (in Portuguese)</strong><span>explains in five steps how to test the same prompt on different models and compare the cost of the clips you keep.</span></div></li>
+<li><div><strong>Research with sources and prices (in Portuguese)</strong><span>brings together features, leaderboards, prices, and tips on when to choose each model, with links to the sources.</span></div></li>
+<li><div><strong>Clips to watch (in Portuguese)</strong><span>points you to videos already published on other sites and tells you what to look for in them, such as cuts, objects, and voices.</span></div></li>
+<li><div><strong>Playbook in three languages</strong><span>shows you how to open the kit on your computer, with Python 3, and go from prompt to reviewed scene in four steps.</span></div></li>
+<li><div><strong>Math test</strong><span>checks eight calculation cases from the calculator and warns you if any of them fail; it requires Node, which runs the test.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">IN PRACTICE</p>
   <h2>Paste this prompt into your AI to get started</h2>
